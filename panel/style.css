@@ -1,0 +1,244 @@
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #0d1117;
+    --card-bg: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-dim: #8b949e;
+    --accent: #58a6ff;
+    --urgent: #f85149;
+    --warning: #d29922;
+    --done: #3fb950;
+    --radius: 12px;
+}
+
+html { font-size: clamp(14px, 2vw, 26px); }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 1.5rem 2rem;
+}
+
+#app {
+    max-width: 1600px;
+    margin: 0 auto;
+    height: calc(100vh - 3rem);
+    display: flex;
+    flex-direction: column;
+}
+
+/* ─── Header ─── */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: .8rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.2rem;
+    flex-shrink: 0;
+}
+header h1 { font-size: 2rem; font-weight: 600; }
+#update-time { font-size: .85rem; color: var(--text-dim); }
+
+/* ─── Columns ─── */
+#columns {
+    display: flex;
+    gap: 1.5rem;
+    flex: 1;
+    min-height: 0;
+}
+
+#col-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    min-width: 0;
+}
+
+#col-right {
+    width: 42%;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+section {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.2rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+section h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: .8rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    flex-shrink: 0;
+}
+
+/* ─── Event / Step items ─── */
+.item {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    padding: .6rem .8rem;
+    border-radius: 8px;
+    transition: background .15s;
+}
+.item:hover,
+.item:focus { background: rgba(255,255,255,.08); outline: 2px solid var(--accent); outline-offset: -2px; }
+
+.item .date-badge {
+    flex-shrink: 0;
+    width: 3.2rem;
+    text-align: center;
+    background: var(--bg);
+    border-radius: 6px;
+    padding: .2rem 0;
+    line-height: 1.2;
+    border: 1px solid var(--border);
+}
+.item .date-badge .day  { font-size: 1.4rem; font-weight: 700; display: block; }
+.item .date-badge .mon  { font-size: .6rem; text-transform: uppercase; color: var(--text-dim); }
+
+.item .info { flex: 1; min-width: 0; }
+.item .info .title { font-size: .95rem; font-weight: 500; }
+.item .info .desc  { font-size: .8rem; color: var(--text-dim); margin-top: .1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.item .tag {
+    flex-shrink: 0;
+    font-size: .65rem;
+    padding: .15em .6em;
+    border-radius: 999px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.tag-parcial  { background: #f85149; color: #fff; }
+.tag-entrega  { background: #d29922; color: #000; }
+.tag-reunion  { background: #58a6ff; color: #000; }
+.tag-revision { background: #bc8cff; color: #fff; }
+.tag-default  { background: #30363d; color: var(--text); }
+
+/* ─── Steps ─── */
+.step-item {
+    display: flex;
+    gap: .8rem;
+    padding: .6rem .8rem;
+    border-radius: 8px;
+    border-left: 3px solid var(--accent);
+    margin-bottom: .3rem;
+}
+.step-item:hover,
+.step-item:focus { background: rgba(255,255,255,.08); outline: 2px solid var(--accent); outline-offset: -2px; }
+.step-item .proj { font-size: .65rem; color: var(--accent); text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
+.step-item .title { font-size: .9rem; font-weight: 500; }
+.step-item .desc { font-size: .78rem; color: var(--text-dim); }
+
+/* ─── Calendar ─── */
+#calendar {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.2rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+#calendar .cal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: .8rem;
+    flex-shrink: 0;
+}
+#calendar .cal-header h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+#calendar .cal-header .nav {
+    display: flex;
+    gap: .5rem;
+}
+#calendar .cal-header .nav .nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 6px;
+    padding: .2rem .7rem;
+    font-size: 1rem;
+    cursor: pointer;
+    user-select: none;
+    transition: background .15s;
+}
+#calendar .cal-header .nav .nav-btn:active,
+#calendar .cal-header .nav .nav-btn:focus { background: rgba(255,255,255,.12); outline: 2px solid var(--accent); }
+
+#calendar .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    flex: 1;
+}
+
+#calendar .cal-grid .day-name {
+    text-align: center;
+    font-size: .7rem;
+    font-weight: 600;
+    color: var(--text-dim);
+    padding: .3rem 0;
+    text-transform: uppercase;
+}
+#calendar .cal-grid .day {
+    text-align: center;
+    padding: .3rem 0;
+    font-size: .85rem;
+    border-radius: 6px;
+    position: relative;
+    transition: background .15s;
+}
+#calendar .cal-grid .day.other { color: var(--text-dim); opacity: .35; }
+#calendar .cal-grid .day.today { background: rgba(88,166,255,.15); font-weight: 700; }
+#calendar .cal-grid .day.has-event::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+#calendar .cal-grid .day.has-event.parcial::after  { background: var(--urgent); }
+#calendar .cal-grid .day.has-event.entrega::after  { background: var(--warning); }
+#calendar .cal-grid .day.has-event.reunion::after  { background: var(--accent); }
+
+/* ─── Empty ─── */
+.empty { color: var(--text-dim); padding: 1rem 0; font-size: .9rem; text-align: center; }
+
+/* ─── Responsive ─── */
+@media (max-width: 900px) {
+    #columns { flex-direction: column; }
+    #col-right { width: 100%; }
+    body { padding: 1rem; }
+}

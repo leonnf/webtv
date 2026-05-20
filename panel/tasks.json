@@ -1,0 +1,74 @@
+{
+  "updated": "2026-05-18T12:00:00-03:00",
+  "events": [
+    {
+      "date": "2026-05-20",
+      "title": "Entrega TP3 Sistemas Operativos",
+      "desc": "Planificación de procesos - scheduling",
+      "type": "entrega"
+    },
+    {
+      "date": "2026-05-22",
+      "title": "Revisión de código con el equipo",
+      "desc": "PR de migración a Kotlin, módulo auth",
+      "type": "revision"
+    },
+    {
+      "date": "2026-05-25",
+      "title": "Parcial Álgebra Lineal",
+      "desc": "Espacios vectoriales y transformaciones lineales",
+      "type": "parcial"
+    },
+    {
+      "date": "2026-05-28",
+      "title": "Reunión con tutor de tesis",
+      "desc": "Presentar avance del capítulo 3",
+      "type": "reunion"
+    },
+    {
+      "date": "2026-06-02",
+      "title": "Entrega informe laboratorio",
+      "desc": "Redes - análisis de tráfico Wireshark",
+      "type": "entrega"
+    },
+    {
+      "date": "2026-06-05",
+      "title": "Parcial Base de Datos",
+      "desc": "SQL avanzado, normalización, transacciones",
+      "type": "parcial"
+    },
+    {
+      "date": "2026-06-10",
+      "title": "Reunión sprint planning",
+      "desc": "Planificar sprint 4 del proyecto",
+      "type": "reunion"
+    }
+  ],
+  "steps": [
+    {
+      "project": "WebTV Panel",
+      "title": "Agregar autenticación al panel",
+      "desc": "Implementar login básico para proteger el panel"
+    },
+    {
+      "project": "Sist. Operativos",
+      "title": "Terminar implementación del scheduler",
+      "desc": "Completar algoritmo CFS y probar con test suite"
+    },
+    {
+      "project": "Álgebra Lineal",
+      "title": "Resolver guía de ejercicios T3",
+      "desc": "Ejercicios 15-30 sobre diagonalización"
+    },
+    {
+      "project": "WebTV Panel",
+      "title": "Conectar agente Obsidian al JSON",
+      "desc": "Crear script que exporta tareas a tasks.json"
+    },
+    {
+      "project": "Lectura",
+      "title": "Paper: Clean Architecture caps 15-20",
+      "desc": "Preparar resumen para el club del jueves"
+    }
+  ]
+}

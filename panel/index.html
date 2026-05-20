@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebTV Panel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+    <header>
+        <h1>📋 Panel</h1>
+        <span id="update-time"></span>
+    </header>
+    <div id="columns">
+        <div id="col-left">
+            <section id="events-section">
+                <h2>📅 Próximos eventos</h2>
+                <div id="events-list"></div>
+            </section>
+            <section id="steps-section">
+                <h2>🚀 Pasos siguientes</h2>
+                <div id="steps-list"></div>
+            </section>
+        </div>
+        <div id="col-right">
+            <div id="calendar"></div>
+        </div>
+    </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
